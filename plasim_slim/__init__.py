@@ -1,0 +1,136 @@
+"""PlaSim-Jax-Slim: minimal, composable JAX GCM backbone for thin-atmosphere terrestrial planets."""
+
+from .convection import dry_convection
+from .dycore import (
+    build_dycore_consts,
+    build_helmholtz_inverse,
+    dycore_advance,
+    dycore_finalize,
+    gaussian_grid,
+    grid_to_spectral,
+    init_dyn_state,
+    spectral_to_grid,
+    spectral_to_grid_scalar,
+)
+from .io import (
+    load_restart,
+    read_netcdf,
+    read_sra,
+    save_fields_netcdf,
+    save_restart,
+    write_netcdf,
+)
+from .orbit import (
+    daily_mean_insolation,
+    kepler_insolation,
+    orbital_state,
+    tidally_locked_insolation,
+)
+from .pbl import surface_fluxes, vertical_diffusion
+from .radiation import (
+    STEFAN_BOLTZMANN,
+    grey_radiation,
+    held_suarez_forcing,
+    rad_heating,
+    two_stream_grey,
+)
+from .step import (
+    cold_start_warmup,
+    default_soil_dz,
+    global_mean,
+    init_slim,
+    integrate,
+    run_mean,
+    slim_step,
+    zonal_mean,
+)
+from .surface import radiative_df_dts, regolith_step
+from .tpcore import TpcoreGeom, advect_tracers, init_tpcore_geometry
+from .types import (
+    DycoreConsts,
+    DynState,
+    GridConfig,
+    GridFields,
+    LegendrePack,
+    OrbitParams,
+    PhysicsParams,
+    PlanetParams,
+    RESOLUTION_NLAT,
+    SlimConsts,
+    SlimState,
+    StaticFields,
+    SurfaceFluxes,
+    SurfaceState,
+    default_dt_for_nlat,
+    default_sigmah,
+    make_orbit,
+    make_physics,
+    make_planet,
+)
+
+__all__ = [
+    # Types & factories
+    "GridConfig",
+    "RESOLUTION_NLAT",
+    "default_sigmah",
+    "default_dt_for_nlat",
+    "default_soil_dz",
+    "PlanetParams",
+    "OrbitParams",
+    "PhysicsParams",
+    "StaticFields",
+    "LegendrePack",
+    "DycoreConsts",
+    "TpcoreGeom",
+    "SlimConsts",
+    "DynState",
+    "SurfaceState",
+    "SlimState",
+    "GridFields",
+    "SurfaceFluxes",
+    "make_planet",
+    "make_orbit",
+    "make_physics",
+    # Dycore & tracer advection primitives
+    "gaussian_grid",
+    "build_dycore_consts",
+    "build_helmholtz_inverse",
+    "init_dyn_state",
+    "spectral_to_grid",
+    "spectral_to_grid_scalar",
+    "grid_to_spectral",
+    "dycore_advance",
+    "dycore_finalize",
+    "init_tpcore_geometry",
+    "advect_tracers",
+    # Orbit & baseline physics primitives
+    "orbital_state",
+    "kepler_insolation",
+    "daily_mean_insolation",
+    "tidally_locked_insolation",
+    "STEFAN_BOLTZMANN",
+    "rad_heating",
+    "two_stream_grey",
+    "grey_radiation",
+    "held_suarez_forcing",
+    "surface_fluxes",
+    "vertical_diffusion",
+    "dry_convection",
+    "radiative_df_dts",
+    "regolith_step",
+    # Baseline model & generic runners
+    "init_slim",
+    "slim_step",
+    "cold_start_warmup",
+    "integrate",
+    "run_mean",
+    "zonal_mean",
+    "global_mean",
+    # I/O
+    "save_restart",
+    "load_restart",
+    "write_netcdf",
+    "read_netcdf",
+    "save_fields_netcdf",
+    "read_sra",
+]
